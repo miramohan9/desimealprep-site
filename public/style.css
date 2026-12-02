@@ -46,3 +46,4 @@ article ul{padding-left:22px}
 footer{background:#17301e;color:#bcc8bd;font-size:13.5px;padding:26px 0;text-align:center}
 footer a{color:#e8d8b8}
 @media(max-width:640px){nav a{margin-left:12px;font-size:13px}}
+.card .ph{width:calc(100% + 48px);margin:-24px -24px 16px;aspect-ratio:4/3;object-fit:cover;border-radius:20px 20px 0 0;display:block;height:auto}
