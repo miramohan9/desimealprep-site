@@ -42,6 +42,9 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:10px 0 8px}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid b{position:relative;font-size:17px}
 .vid small{position:relative;color:#f3ead9}
+.sample figcaption{padding:12px 4px 0}
+.sample figcaption b{display:block;font-size:17px}
+.sample figcaption small{color:var(--muted);font-size:13.5px}
 .why{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 ul.chk{list-style:none;margin-top:14px}
@@ -62,7 +65,7 @@ footer{background:#17301e;color:#bcc8bd;font-size:13.5px;padding:24px 0;text-ali
 </head>
 <body>
 <header><div class="w"><a href="/" class="logo" style="text-decoration:none">DESI <span>MEAL PREP</span></a>
-<nav><a href="#services">Services</a><a href="#rates">Rates</a><a href="#contact">Contact</a></nav></div></header>
+<nav><a href="#services">Services</a><a href="#work">Work</a><a href="#rates">Rates</a><a href="#contact">Contact</a></nav></div></header>
 
 <div class="hero"><div class="w">
 <span class="eyebrow">UGC CREATOR · FOOD · KITCHEN · HOME</span>
@@ -84,17 +87,15 @@ footer{background:#17301e;color:#bcc8bd;font-size:13.5px;padding:24px 0;text-ali
 <div class="card"><div class="ic">🎬</div><h3>Raw footage &amp; hooks</h3><p>Extra clips and alternate openings so your team can test and edit.</p></div>
 </div></div></section>
 
-<!-- SAMPLES: unhide when videos are ready
 <section id="work" style="padding-top:10px"><div class="w">
 <span class="tag">SAMPLE WORK</span>
 <h2>A few recent videos</h2>
-<p class="lead">Filmed and edited in my own kitchen.</p>
+<p class="lead">Filmed and edited in my own kitchen. Tap to play with sound.</p>
 <div class="samples">
-<div class="vid"> <video src="samples/spice-box.mp4" controls playsinline muted loop></video> <b>Spice box setup</b><small>Organization · 30 sec</small></div>
-<div class="vid"> <video src="samples/lunch-prep.mp4" controls playsinline muted loop></video> <b>School lunch prep</b><small>Meal prep demo · 30 sec</small></div>
-<div class="vid"> <video src="samples/screen-free.mp4" controls playsinline muted loop></video> <b>Screen-free evening</b><small>Kids &amp; family · 25 sec</small></div>
+<figure class="sample"><div class="vid"><video src="samples/crispy-tofu.mp4" poster="samples/crispy-tofu.jpg" controls playsinline preload="none"></video></div><figcaption><b>Crispy tofu, every time</b><small>Meal-prep demo · voiceover · 27 sec</small></figcaption></figure>
+<figure class="sample"><div class="vid"><video src="samples/glass-containers.mp4" poster="samples/glass-containers.jpg" controls playsinline preload="none"></video></div><figcaption><b>Glass container unboxing</b><small>Unboxing &amp; first impressions · 11 sec</small></figcaption></figure>
+<figure class="sample"><div class="vid"><video src="samples/pantry-restock.mp4" poster="samples/pantry-restock.jpg" controls playsinline preload="none"></video></div><figcaption><b>Sunday pantry restock</b><small>Organization · before/after · 14 sec</small></figcaption></figure>
 </div></div></section>
--->
 
 <section class="why"><div class="w two">
 <div><span class="tag">WHY BRANDS WORK WITH ME</span>
