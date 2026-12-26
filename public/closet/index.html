@@ -20,19 +20,28 @@
 .jump a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--leaf);text-decoration:none}
 section[id]{padding:48px 0}
 @media(max-width:640px){.closet{grid-template-columns:1fr 1fr;gap:12px}.closet .card{padding:12px;border-radius:16px}.closet .card h3{font-size:15px}.closet .card p{font-size:13.5px}.closet .card .btn{font-size:13px;padding:10px 12px}}
+.top{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,860px);grid-template-areas:"h p" "t p";grid-template-rows:auto 1fr;column-gap:40px;padding:36px 22px 0 max(22px,calc(50vw - 498px))}
+.top .h{grid-area:h;align-self:end}.top .t{grid-area:t}.top picture{grid-area:p;align-self:center}
+.top h1{font-size:clamp(32px,3.6vw,46px);line-height:1.12;margin:8px 0 12px}
+.top img{display:block;width:100%;height:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(90,65,25,.09)}
+@media(max-width:860px){.top{grid-template-columns:1fr;grid-template-areas:"h" "p" "t";grid-template-rows:none;padding:20px 22px 0}.top picture{margin:4px 0 18px}.top h1{margin:4px 0 10px;font-size:clamp(22px,6.9vw,34px)}}
 </style>
 </head>
 <body>
 <header><div class="w"><a href="/" class="logo">DESI <span>MEAL PREP</span></a>
 <nav><a href="/#watch">Watch</a><a href="/#maa">Coming soon</a><a href="/shop/">Favorites</a><a href="/kitchen/">Kitchen</a><a href="/closet/">Closet</a><a href="/#blog">Blog</a><a href="/planner/">Free planner</a><a href="/#downloads">Downloads</a></nav></div></header>
-<section style="padding:44px 0 8px"><div class="w">
-<span class="tag">MAA TAUGHT ME</span>
-<h1 style="font-size:clamp(30px,5vw,44px);line-height:1.15;margin:8px 0 10px">My closet, piece by piece</h1>
-<p class="lead">I plan my clothes every six months, so a few pieces make all my outfits. Look in your own closet first, then buy only what is missing.</p>
+<section style="padding:0 0 8px">
+<div class="top">
+<div class="h"><span class="tag">MAA TAUGHT ME</span>
+<h1>My closet, piece by piece</h1></div>
+<picture><source media="(max-width:560px)" srcset="/img/closet/outfits-phone.webp?v=2" width="1440" height="1164"><img src="/img/closet/outfits.webp?v=2" alt="Painted outfits from my closet: a green kurta with cream pants and a paisley shawl, a flower tee with olive pants and a trench coat, and a peach tee with a mustard skirt" width="1611" height="873" fetchpriority="high"></picture>
+<div class="t"><p class="lead">I plan my clothes every six months, so a few pieces make all my outfits. Look in your own closet first, then buy only what is missing.</p>
 <p class="lead" style="margin-top:12px">The pictures are paintings of my closet. Each button opens an Amazon search for <strong>similar pieces</strong>, not the exact one I own.</p>
 <p class="note">As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
-<div class="jump"><a href="#basics">Basics</a><a href="#tops">Tops</a><a href="#bottoms">Pants, skirt, dress</a><a href="#layers">Layers</a><a href="#indian">Indian wear</a><a href="#jewelry">Jewelry</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#gym">Gym</a><a href="#home">Sleep</a></div>
-</div></section>
+</div>
+</div>
+<div class="w"><div class="jump"><a href="#basics">Basics</a><a href="#tops">Tops</a><a href="#bottoms">Pants, skirt, dress</a><a href="#layers">Layers</a><a href="#indian">Indian wear</a><a href="#jewelry">Jewelry</a><a href="#shoes">Shoes</a><a href="#bags">Bags</a><a href="#gym">Gym</a><a href="#home">Sleep</a></div></div>
+</section>
 
 <section id="basics"><div class="w">
 <span class="tag">THEY ALWAYS STAY</span>
