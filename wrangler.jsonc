@@ -1,8 +1,14 @@
 {
   "name": "desimealprep-site",
   "compatibility_date": "2026-11-01",
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email list for free downloads. Cloudflare creates this storage automatically on deploy.
+  // To see the emails: Cloudflare dashboard > Storage & Databases > Workers KV > desimealprep-site-emails
+  "kv_namespaces": [{ "binding": "EMAILS" }]
 }
