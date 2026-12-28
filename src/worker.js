@@ -6,6 +6,10 @@ const FREE_ITEMS = {
     letter: "/dl/w8k3p6/my-wardrobe-pages-us-letter.pdf",
     a4: "/dl/w8k3p6/my-wardrobe-pages-a4.pdf",
   },
+  "habit-sheets": {
+    letter: "/dl/h4m9t2/small-habits-sheets-us-letter.pdf",
+    a4: "/dl/h4m9t2/small-habits-sheets-a4.pdf",
+  },
 };
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
