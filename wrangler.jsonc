@@ -10,5 +10,7 @@
   },
   // Email list for free downloads. Cloudflare creates this storage automatically on deploy.
   // To see the emails: Cloudflare dashboard > Storage & Databases > Workers KV > desimealprep-site-emails
-  "kv_namespaces": [{ "binding": "EMAILS" }]
+  "kv_namespaces": [{ "binding": "EMAILS" }],
+  // Keeps a record of errors: Cloudflare dashboard > desimealprep-site > Observability
+  "observability": { "enabled": true }
 }
