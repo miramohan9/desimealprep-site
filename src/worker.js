@@ -21,6 +21,32 @@ function json(data, status = 200) {
   });
 }
 
+// Saves the email, trying 3 times. Returns true only if it was saved.
+async function saveSignup(env, email, item, country, suspicious) {
+  const key = "email:" + email;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const now = new Date().toISOString();
+      const old = await env.EMAILS.get(key, "json");
+      const rec = old || { email, first: now, items: [] };
+      rec.last = now;
+      if (!rec.items.includes(item)) rec.items.push(item);
+      rec.country = country;
+      if (suspicious && !old) rec.check = true;
+      if (!suspicious) delete rec.check;
+      await env.EMAILS.put(key, JSON.stringify(rec), {
+        metadata: { first: rec.first, items: rec.items.join(",") },
+      });
+      return true;
+    } catch (e) {
+      console.error(`Could not save signup for ${item} (try ${attempt} of 3)`, e);
+      // Cloudflare allows one write per second for the same email.
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 1100));
+    }
+  }
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -40,26 +66,17 @@ export default {
     const item = String(body.item || "");
     const files = Object.hasOwn(FREE_ITEMS, item) ? FREE_ITEMS[item] : null;
     if (!files) return json({ ok: false, error: "Unknown download." }, 400);
-    if (String(body.website || "")) return json({ ok: true, files }); // bot trap: nothing saved
+    // Hidden box: people never see it, but a browser's autofill might fill it. Save anyway, marked "check".
+    const suspicious = Boolean(String(body.website || ""));
 
     const email = String(body.email || "").trim().toLowerCase();
     if (!EMAIL_RE.test(email) || email.length > 254) {
       return json({ ok: false, error: "Please enter a valid email address." }, 400);
     }
 
-    // If saving fails, still give the person the pages they asked for.
-    try {
-      const now = new Date().toISOString();
-      const key = "email:" + email;
-      const rec = (await env.EMAILS.get(key, "json")) || { email, first: now, items: [] };
-      rec.last = now;
-      if (!rec.items.includes(item)) rec.items.push(item);
-      rec.country = request.cf && request.cf.country;
-      await env.EMAILS.put(key, JSON.stringify(rec), {
-        metadata: { first: rec.first, items: rec.items.join(",") },
-      });
-    } catch (e) {
-      console.error("Could not save email signup", e);
+    // Only say "ready" once the email is really saved.
+    if (!(await saveSignup(env, email, item, request.cf && request.cf.country, suspicious))) {
+      return json({ ok: false, error: "Sorry, we could not save your email. Please press the button again." }, 503);
     }
 
     return json({ ok: true, files });
