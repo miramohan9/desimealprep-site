@@ -1,4 +1,4 @@
-// desimealprep.com: static site + one small API for free downloads.
+// desihomemakinginusa.com: static site + one small API for free downloads.
 // POST /api/free  {email, item}  -> saves the email, returns the download links.
 
 const FREE_ITEMS = {
@@ -11,6 +11,10 @@ const FREE_ITEMS = {
     a4: "/dl/h4m9t2/small-habits-sheets-a4.pdf",
   },
 };
+
+// The site moved here from desimealprep.com. Every old link opens the same page on the new address.
+const HOME = "desihomemakinginusa.com";
+const OLD_HOSTS = ["desimealprep.com", "www.desimealprep.com", "www.desihomemakinginusa.com"];
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -50,6 +54,10 @@ async function saveSignup(env, email, item, country, suspicious) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // The form is still answered on the old address, for pages people already have open.
+    if (OLD_HOSTS.includes(url.hostname) && url.pathname !== "/api/free") {
+      return Response.redirect(`https://${HOME}${url.pathname}${url.search}`, 301);
+    }
     if (url.pathname !== "/api/free") return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ ok: false, error: "Use POST" }, 405);
 
