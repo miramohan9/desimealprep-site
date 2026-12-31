@@ -10,6 +10,10 @@ const FREE_ITEMS = {
     letter: "/dl/h4m9t2/small-habits-sheets-us-letter.pdf",
     a4: "/dl/h4m9t2/small-habits-sheets-a4.pdf",
   },
+  "home-quiz": {
+    letter: "/dl/q7n2v5/do-we-both-know-our-home-us-letter.pdf",
+    a4: "/dl/q7n2v5/do-we-both-know-our-home-a4.pdf",
+  },
 };
 
 // The site moved here from desimealprep.com. Every old link opens the same page on the new address.
